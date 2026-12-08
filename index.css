@@ -1,0 +1,1498 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+
+/* ==============================
+   ROOT VARIABLES
+============================== */
+
+:root {
+    --clr-primary: #6C5CE7;
+    --clr-primary-light: #8B7CF6;
+    --clr-primary-dark: #5145B5;
+
+    --clr-secondary: #A78BFA;
+    --clr-secondary2: #baa3ff;
+
+    --clr-success: #22C55E;
+    --clr-danger: #EF4444;
+    --clr-warning: #F59E0B;
+    --clr-info: #3B82F6;
+
+    --clr-white: #FFFFFF;
+    --clr-dark: #1E293B;
+    --clr-text: #475569;
+    --clr-light-text: #94A3B8;
+
+    --clr-background: #F8F7FF;
+    --clr-card: #FFFFFF;
+    --clr-border: #E5E7EB;
+
+    /* Icon Colors */
+    --clr-pink: #E02568;
+    --clr-light-pink: #f0c7d6;
+
+    --clr-green: #10B981;
+    --clr-light-green: #D1FAE5;
+
+    --clr-progress: #3B82F6;
+
+    /* Card Backgrounds */
+    --clr-card-purple: #F3F0FF;
+    --clr-card-pink: #f9ebefd3;
+    --clr-card-green: #F0FDF4;
+    --clr-card-blue: #EFF6FF;
+
+    /* Spacing */
+    --gap-grid: 1.6rem;
+    --padding-card: 1.5rem;
+    --radius-card: 1.25rem;
+
+    /* Shadows */
+    --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.05);
+    --transition-smooth: all 0.3s ease;
+
+    /* Task Colors */
+    --assignment-bg: #FEF3C7;
+    --assignment-color: #B45309;
+
+    --quiz-bg: #CCFBF1;
+    --quiz-color: #0F766E;
+
+    --practice-bg: #FCE7F3;
+    --practice-color: #BE185D;
+
+    --chapter-bg: #ECFCCB;
+    --chapter-color: #4D7C0F;
+
+    --exercise-bg: #FFEDD5;
+    --exercise-color: #C2410C;
+}
+
+
+/* ==============================
+   GENERAL RESET
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: 0;
+    list-style: none;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    width: 100%;
+    min-height: 100vh;
+    font-size: 0.88rem;
+    overflow-x: hidden;
+    background: var(--clr-background);
+    color: var(--clr-dark);
+}
+
+a {
+    color: var(--clr-dark);
+}
+
+h1 {
+    font-weight: 800;
+    font-size: 1.8rem;
+}
+
+h2 {
+    font-size: 1.4rem;
+}
+
+h3 {
+    font-size: 0.87rem;
+}
+
+p {
+    color: var(--clr-text);
+}
+
+small {
+    font-size: 0.75rem;
+    color: var(--clr-light-text);
+}
+
+
+/* ==============================
+   MAIN CONTAINER
+============================== */
+
+.container {
+    display: grid;
+    width: 96%;
+    max-width: 1800px;
+    gap: 1.8rem;
+    grid-template-columns: 14rem minmax(0, 1fr) 14rem;
+    margin: 0 auto;
+}
+
+
+/* ==============================
+   SIDEBAR
+============================== */
+
+aside {
+    min-height: 100vh;
+}
+
+aside .top {
+    background-color: var(--clr-white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1.4rem;
+    padding: 0.5rem;
+}
+
+.logo img {
+    width: 150px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+aside .close {
+    display: none;
+}
+
+aside .sidebar {
+    background-color: var(--clr-white);
+    display: flex;
+    flex-direction: column;
+    min-height: 85vh;
+    position: relative;
+    margin-top: 1rem;
+    gap: 1rem;
+    padding: 1.5rem 0;
+}
+
+aside h3 {
+    font-weight: 400;
+}
+
+aside .sidebar a {
+    display: flex;
+    color: var(--clr-light-text);
+    margin-left: 1.5rem;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.8rem 0.7rem;
+    border-radius: 0.7rem 0 0 0.7rem;
+    transition: var(--transition-smooth);
+}
+
+aside .sidebar a span {
+    font-size: 1.6rem;
+    transition: var(--transition-smooth);
+}
+
+/* aside .sidebar a:last-child {
+    margin-top: auto;
+} */
+
+aside .sidebar a:hover {
+    color: var(--clr-primary-dark);
+    background: var(--clr-card-purple);
+}
+
+aside .sidebar a:hover span {
+    transform: translateX(5px);
+}
+
+aside .sidebar a.active {
+    background: var(--clr-secondary2);
+    color: var(--clr-primary-dark);
+    margin-left: 0;
+    border-left: 5px solid var(--clr-primary);
+}
+
+
+/* ==============================
+   MAIN SECTION
+============================== */
+
+main {
+    margin-top: 1.4rem;
+    padding: 1rem 0;
+    min-width: 0;
+    width: 100%;
+}
+
+
+/* ==============================
+   SEARCH BAR
+============================== */
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.7rem;
+    margin-bottom: 1.2rem;
+}
+
+.search-bar input {
+    width: 350px;
+    max-width: 100%;
+    height: 42px;
+    background: var(--clr-white);
+    border: 1px solid var(--clr-border);
+    outline: none;
+    border-radius: 10px;
+    padding: 0 1rem;
+    box-shadow: 3px 3px 15px rgba(93, 25, 202, 0.12);
+    font-family: inherit;
+}
+
+.search-bar input:focus {
+    border-color: var(--clr-primary);
+}
+
+.search-bar input::placeholder {
+    color: var(--clr-primary);
+}
+
+.search-bar span {
+    color: var(--clr-primary);
+    font-size: 1.5rem;
+}
+
+
+/* ==============================
+   BANNER
+============================== */
+
+.banner {
+    width: 100%;
+    margin: 10px auto 20px;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 25px;
+}
+
+
+/* ==============================
+   INSIGHT CARDS
+============================== */
+
+.insight {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+main .insight > div {
+    background-color: var(--clr-white);
+    padding: 1.3rem;
+    border-radius: 1rem;
+    margin-top: 1rem;
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-smooth);
+    min-width: 0;
+}
+
+main .insight > div:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 15px rgba(81, 69, 181, 0.18);
+}
+
+main .insight > div > span {
+    display: inline-flex;
+    background: black;
+    padding: 0.5rem;
+    border-radius: 50%;
+    color: var(--clr-white);
+    font-size: 2rem;
+}
+
+main .insight > div.subjects {
+    background-color: var(--clr-card-purple);
+}
+
+main .insight > div.subjects > span {
+    background: var(--clr-secondary2);
+    color: var(--clr-primary-dark);
+}
+
+main .insight > div.pendingAssignments {
+    background-color: var(--clr-card-pink);
+}
+
+main .insight > div.pendingAssignments > span {
+    background: var(--clr-light-pink);
+    color: var(--clr-pink);
+}
+
+main .insight > div.upcomingQuizzes {
+    background-color: var(--clr-card-green);
+}
+
+main .insight > div.upcomingQuizzes > span {
+    background: var(--clr-light-green);
+    color: var(--clr-green);
+}
+
+main .insight > div.totalProgress {
+    background-color: var(--clr-card-blue);
+}
+
+main .insight > div .middle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+}
+
+main .insight > div .middle h1 {
+    font-size: 1.6rem;
+    color: var(--clr-dark);
+}
+
+main .insight h3 {
+    color: var(--clr-text);
+    font-size: 0.8rem;
+}
+
+main .insight > div .middle small {
+    color: var(--clr-light-text);
+}
+
+
+/* ==============================
+   TOTAL PROGRESS CIRCLE
+============================== */
+
+.progress-circle {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+}
+
+.progress-circle svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.progress-circle circle {
+    fill: none;
+    stroke-width: 8;
+}
+
+.progress-circle .circle-bg {
+    stroke: #DBEAFE;
+}
+
+.progress-circle .circle-value {
+    stroke: var(--clr-info);
+    stroke-dasharray: 251.2;
+    stroke-dashoffset: 50.24;
+    stroke-linecap: round;
+}
+
+.progress-circle .number {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--clr-info);
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+
+/* ==============================
+   TODAY'S TASKS
+============================== */
+
+main .Today_Task {
+    background-color: var(--clr-white);
+    width: 100%;
+    border-radius: 25px;
+    padding: 25px;
+    margin-top: 1.5rem;
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-smooth);
+}
+
+main .Today_Task .task_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--clr-border);
+}
+
+.task_header > div:first-child {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.task_header > div:first-child span {
+    color: var(--clr-primary);
+    font-size: 1.5rem;
+}
+
+main .Today_Task .task_header a {
+    color: var(--clr-primary-dark);
+    font-weight: 500;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+main .Today_Task .task_header a:hover {
+    color: var(--clr-primary);
+}
+
+main .Today_Task .task_list {
+    color: var(--clr-dark);
+}
+
+main .Today_Task .task_list input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--clr-primary);
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+main .Today_Task .task_list .task_item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 12px;
+    border-bottom: 1px solid var(--clr-border);
+}
+
+.task_content {
+    flex: 1;
+    min-width: 0;
+}
+
+.task_content h3 {
+    overflow-wrap: anywhere;
+}
+
+main .Today_Task .task_list .task_time {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+    white-space: nowrap;
+    color: var(--clr-light-text);
+    font-size: 13px;
+}
+
+.task_time span {
+    font-size: 1.1rem;
+}
+
+.task_item1 .task_icon {
+    background: var(--clr-secondary2);
+    border-radius: 5px;
+    color: var(--clr-primary-dark);
+    padding: 5px;
+}
+
+.task_item2 .task_icon {
+    background: var(--chapter-bg);
+    border-radius: 5px;
+    color: var(--chapter-color);
+    padding: 5px;
+}
+
+.task_item3 .task_icon {
+    background: var(--exercise-bg);
+    border-radius: 5px;
+    color: var(--exercise-color);
+    padding: 5px;
+}
+
+
+/* ==============================
+   MY SUBJECTS
+============================== */
+
+.my_subject {
+    background: var(--clr-white);
+    width: 100%;
+    padding: 25px;
+    margin-top: 1.5rem;
+    border-radius: 25px;
+    box-shadow: var(--shadow-card);
+}
+
+.subjects_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--clr-border);
+}
+
+.subjects_header > div:first-child {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.subjects_header span {
+    color: var(--clr-primary);
+    font-size: 1.5rem;
+}
+
+.subjects_header a {
+    color: var(--clr-primary-dark);
+    font-weight: 500;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.subjects_header a:hover {
+    color: var(--clr-primary);
+}
+
+.subject_item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 10px;
+    border-bottom: 1px solid var(--clr-border);
+}
+
+.subject_info {
+    flex: 1;
+    min-width: 0;
+}
+
+.subject_name {
+    font-weight: 600;
+    color: var(--clr-dark);
+    margin-bottom: 8px;
+}
+
+.phy_icon,
+.chem_icon,
+.math_icon,
+.comp_icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.phy_icon {
+    background: var(--clr-card-purple);
+    color: var(--clr-primary);
+}
+
+.chem_icon {
+    background: var(--clr-card-green);
+    color: var(--clr-green);
+}
+
+.math_icon {
+    background: var(--exercise-bg);
+    color: var(--exercise-color);
+}
+
+.comp_icon {
+    background: var(--clr-card-blue);
+    color: var(--clr-info);
+}
+
+.progress_bar {
+    width: 100%;
+    height: 7px;
+    background: #EAE7F5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.subject_progress {
+    height: 100%;
+    border-radius: 10px;
+}
+
+.physics_progress {
+    width: 50%;
+    background: var(--clr-primary);
+}
+
+.chemistry_progress {
+    width: 60%;
+    background: var(--clr-green);
+}
+
+.maths_progress {
+    width: 80%;
+    background: var(--clr-warning);
+}
+
+.computer_progress {
+    width: 70%;
+    background: var(--clr-info);
+}
+
+.percentage {
+    color: var(--clr-text);
+    font-weight: 600;
+    font-size: 0.85rem;
+    min-width: 38px;
+    text-align: right;
+}
+
+.arrow {
+    color: var(--clr-light-text);
+    font-size: 1.7rem;
+}
+
+
+/* ==============================
+   RIGHT SECTION
+============================== */
+
+.right {
+    margin-top: 1.4rem;
+    padding-top: 1rem;
+}
+
+.right_card {
+    background: var(--clr-white);
+    border-radius: 18px;
+    padding: 1.3rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-card);
+}
+
+.right_card h3 {
+    color: var(--clr-primary-dark);
+    margin-bottom: 0.7rem;
+}
+
+.right_card p {
+    line-height: 1.7;
+    font-size: 0.82rem;
+}
+
+
+/* ==============================
+   TABLET RESPONSIVE
+============================== */
+
+@media screen and (max-width: 1200px) {
+
+    .container {
+        grid-template-columns: 12rem minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .right {
+        display: none;
+    }
+
+    .insight {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ==============================
+   MOBILE RESPONSIVE
+============================== */
+
+@media screen and (max-width: 768px) {
+
+    .container {
+        width: 94%;
+        display: block;
+    }
+
+    aside {
+        min-height: auto;
+    }
+
+    aside .top {
+        justify-content: space-between;
+        padding: 0.5rem 1rem;
+    }
+
+    aside .logo img {
+        width: 120px;
+    }
+
+    aside .close {
+        display: block;
+        color: var(--clr-primary);
+    }
+
+    aside .sidebar {
+        min-height: auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+        padding: 1rem 0;
+        margin-top: 0;
+    }
+
+    aside .sidebar a {
+        margin: 0;
+        padding: 0.7rem;
+        border-radius: 8px;
+        gap: 0.5rem;
+    }
+
+    aside .sidebar a:last-child {
+        margin-top: 0;
+        position: static;
+        width: auto;
+    }
+
+    aside .sidebar a h3 {
+        font-size: 0.75rem;
+    }
+
+    aside .sidebar a span {
+        font-size: 1.3rem;
+    }
+
+    main {
+        margin-top: 0.5rem;
+        padding: 0.5rem 0;
+    }
+
+    .search-bar {
+        justify-content: center;
+    }
+
+    .search-bar input {
+        width: 100%;
+    }
+
+    .banner img {
+        border-radius: 15px;
+    }
+
+    .insight {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    main .Today_Task,
+    .my_subject {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+}
+
+
+/* ==============================
+   SMALL MOBILE
+============================== */
+
+@media screen and (max-width: 480px) {
+
+    .insight {
+        grid-template-columns: 1fr;
+    }
+
+    main .insight > div {
+        padding: 1rem;
+    }
+
+    .task_item {
+        gap: 8px;
+        padding: 14px 5px;
+    }
+
+    .task_time h3 {
+        font-size: 0.7rem;
+    }
+
+    .task_content h3 {
+        font-size: 0.75rem;
+    }
+
+    .task_icon {
+        font-size: 0.7rem;
+    }
+
+    .subjects_header a,
+    .task_header a {
+        font-size: 0.75rem;
+    }
+
+    .subject_item {
+        gap: 8px;
+    }
+
+    .percentage {
+        font-size: 0.75rem;
+    }
+
+}
+
+#logoutBtn {
+    background: #6C5CE7;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+#logoutBtn:hover {
+    background: #5145B5;
+}
+
+/* ==============================
+   RECENT QUIZ RESULTS
+============================== */
+
+.recent_results {
+    background: var(--clr-white);
+    width: 100%;
+    padding: 25px;
+    margin-top: 1.5rem;
+    border-radius: 25px;
+    box-shadow: var(--shadow-card);
+}
+
+.results_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--clr-border);
+}
+
+.results_header > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.results_header span {
+    color: var(--clr-primary);
+    font-size: 1.5rem;
+}
+
+.results_header h3 {
+    color: var(--clr-dark);
+}
+
+.quiz_result_item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 5px;
+    border-bottom: 1px solid var(--clr-border);
+}
+
+.quiz_result_info {
+    min-width: 0;
+}
+
+.quiz_result_info h4 {
+    color: var(--clr-dark);
+    font-size: 0.9rem;
+}
+
+.quiz_result_info p {
+    font-size: 0.78rem;
+    margin-top: 5px;
+}
+
+.quiz_result_score {
+    color: var(--clr-primary-dark);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.quiz_result_percentage {
+    background: var(--clr-card-purple);
+    color: var(--clr-primary-dark);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.results_message {
+    padding: 20px 5px;
+    text-align: center;
+    color: var(--clr-light-text);
+}
+
+.progress-circle .circle-value {
+    transition: stroke-dashoffset 0.5s ease;
+}
+
+@media screen and (max-width: 768px) {
+    .recent_results {
+        padding: 18px;
+        border-radius: 18px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .insight {
+        grid-template-columns: 1fr;
+    }
+
+    .quiz_result_item {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* Recent Results Filter and View All */
+
+.results_header {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.results_controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.results_controls select {
+    padding: 8px 12px;
+    border: 1px solid var(--clr-border);
+    border-radius: 8px;
+    outline: none;
+    color: var(--clr-primary-dark);
+    background: white;
+    font-family: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+
+.results_controls select:focus {
+    border-color: var(--clr-primary);
+}
+
+.results_controls button {
+    background: var(--clr-primary);
+    color: white;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.results_controls button:hover {
+    background: var(--clr-primary-dark);
+}
+
+.quiz_result_date {
+    color: var(--clr-light-text);
+    font-size: 0.72rem;
+    margin-top: 5px;
+}
+
+@media screen and (max-width: 480px) {
+    .results_controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .results_controls select {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+
+/* ==============================
+   PERFORMANCE INSIGHTS
+============================== */
+
+.performance_insights {
+    background: var(--clr-white);
+    padding: 22px;
+    border-radius: 16px;
+    border: 1px solid var(--clr-border);
+    margin-top: 25px;
+    box-shadow: var(--shadow-light);
+}
+
+.section_heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.section_heading .material-symbols-outlined {
+    color: var(--clr-primary);
+    font-size: 25px;
+}
+
+.section_heading h3 {
+    color: var(--clr-text);
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.performance_cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.performance_card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border-radius: 13px;
+    background: var(--clr-background);
+    border: 1px solid var(--clr-border);
+    transition: 0.3s ease;
+}
+
+.performance_card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(108, 92, 231, 0.10);
+}
+
+.performance_card > .material-symbols-outlined {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #eeeaff;
+    color: var(--clr-primary);
+    font-size: 27px;
+}
+
+.performance_card p {
+    color: var(--clr-light-text);
+    font-size: 0.78rem;
+    margin-bottom: 7px;
+}
+
+.performance_card h4 {
+    color: var(--clr-text);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.performance_card span:last-child {
+    color: var(--clr-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Responsive design */
+
+@media screen and (max-width: 600px) {
+
+    .performance_cards {
+        grid-template-columns: 1fr;
+    }
+
+    .performance_insights {
+        padding: 16px;
+    }
+
+    .performance_card {
+        padding: 16px;
+    }
+
+}
+
+
+/* =================================
+   TODAY'S TASKS
+================================= */
+
+.Today_Task {
+    background: var(--clr-white);
+    padding: 22px;
+    border-radius: 16px;
+    border: 1px solid var(--clr-border);
+    margin-top: 25px;
+    box-shadow: var(--shadow-light);
+}
+
+.task_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.task_header > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.task_header .material-symbols-outlined {
+    color: var(--clr-primary);
+    font-size: 25px;
+}
+
+.task_header h3 {
+    color: var(--clr-text);
+    font-size: 1.05rem;
+}
+
+#taskCount {
+    background: #eeeaff;
+    color: var(--clr-primary);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+
+/* =================================
+   TASK SUMMARY
+================================= */
+
+.task_summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin: 22px 0;
+}
+
+.task_summary > div {
+    padding: 18px;
+    border-radius: 15px;
+    text-align: left;
+    border: none;
+    transition: 0.3s ease;
+}
+
+.task_summary > div:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card);
+}
+
+.task_summary span {
+    display: inline-flex;
+    padding: 9px;
+    border-radius: 10px;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.task_summary h2 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.task_summary p {
+    font-size: 0.78rem;
+    color: var(--clr-light-text);
+}
+
+/* Total Card */
+.task_total_card {
+    background: var(--clr-card-purple);
+}
+
+.task_total_card span,
+.task_total_card h2 {
+    color: var(--clr-primary);
+}
+
+.task_total_card span {
+    background: #E9E3FF;
+}
+
+/* Completed Card */
+.task_completed_card {
+    background: var(--clr-card-green);
+}
+
+.task_completed_card span,
+.task_completed_card h2 {
+    color: var(--clr-green);
+}
+
+.task_completed_card span {
+    background: var(--clr-light-green);
+}
+
+/* Pending Card */
+.task_pending_card {
+    background: var(--clr-card-pink);
+}
+
+.task_pending_card span,
+.task_pending_card h2 {
+    color: var(--clr-pink);
+}
+
+.task_pending_card span {
+    background: var(--clr-light-pink);
+}
+
+/* Progress Card */
+.task_progress_card {
+    background: var(--clr-card-blue);
+}
+
+.task_progress_card span,
+.task_progress_card h2 {
+    color: var(--clr-info);
+}
+
+.task_progress_card span {
+    background: #DBEAFE;
+}
+
+
+/* =================================
+   TASK LIST
+================================= */
+
+.task_list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task_item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px;
+    background: var(--clr-white);
+    border: 1px solid var(--clr-border);
+    border-left: 5px solid transparent;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.task_item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+}
+
+
+/* Checkbox */
+
+.task_checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--clr-primary);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+
+/* Subject Icon */
+
+.task_icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eeeaff;
+    color: var(--clr-primary);
+    border-radius: 11px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+
+/* Task Information */
+
+.task_content {
+    flex: 1;
+    min-width: 0;
+}
+
+.task_content h3 {
+    color: var(--clr-text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.task_content p {
+    color: var(--clr-light-text);
+    font-size: 0.72rem;
+}
+
+
+/* Task Time */
+
+.task_time {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--clr-light-text);
+    flex-shrink: 0;
+}
+
+.task_time .material-symbols-outlined {
+    font-size: 17px;
+}
+
+.task_time h3 {
+    font-size: 0.72rem;
+    font-weight: 500;
+}
+
+
+/* =================================
+   SUBJECT-WISE TASK COLORS
+================================= */
+
+/* Physics */
+.task_item.physics {
+    background: var(--clr-card-purple);
+    border-left-color: var(--clr-primary);
+}
+
+.task_item.physics .task_icon {
+    background: #E9E3FF;
+    color: var(--clr-primary-dark);
+}
+
+/* Chemistry */
+.task_item.chemistry {
+    background: var(--clr-card-green);
+    border-left-color: var(--clr-green);
+}
+
+.task_item.chemistry .task_icon {
+    background: var(--clr-light-green);
+    color: var(--clr-green);
+}
+
+/* Mathematics */
+.task_item.mathematics {
+    background: var(--exercise-bg);
+    border-left-color: var(--clr-warning);
+}
+
+.task_item.mathematics .task_icon {
+    background: #FED7AA;
+    color: var(--exercise-color);
+}
+
+/* Computer Science */
+.task_item.computer {
+    background: var(--clr-card-blue);
+    border-left-color: var(--clr-info);
+}
+
+.task_item.computer .task_icon {
+    background: #DBEAFE;
+    color: var(--clr-info);
+}
+
+/* Biology */
+.task_item.biology {
+    background: var(--clr-card-pink);
+    border-left-color: var(--clr-pink);
+}
+
+.task_item.biology .task_icon {
+    background: #FCE7F3;
+    color: var(--clr-pink);
+}
+
+
+/* =================================
+   COMPLETED TASK
+================================= */
+
+.task_item.completed {
+    opacity: 0.75;
+}
+
+.task_item.completed .task_content h3 {
+    text-decoration: line-through;
+    color: var(--clr-light-text);
+}
+
+.task_item.completed .task_icon {
+    opacity: 0.6;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media screen and (max-width: 900px) {
+    .task_summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media screen and (max-width: 600px) {
+
+    .Today_Task {
+        padding: 16px;
+    }
+
+    .task_item {
+        gap: 9px;
+        padding: 12px;
+    }
+
+    .task_icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .task_content h3 {
+        font-size: 0.75rem;
+    }
+
+    .task_time h3 {
+        font-size: 0.65rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .task_summary {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | Sadia Creative Lab</title>
+
+    <link rel="stylesheet" href="index.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Material Symbols -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+    <style>
+        .add_task_form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .6rem;
+            margin-top: 1.2rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #e5e1fb
+        }
+
+        .add_task_form input,
+        .add_task_form select {
+            font-family: inherit;
+            font-size: .85rem;
+            padding: .6rem .8rem;
+            border: 1px solid #ddd6fe;
+            border-radius: .7rem;
+            background: #faf9ff;
+            color: #363949;
+            outline: none
+        }
+
+        .add_task_form input:focus,
+        .add_task_form select:focus {
+            border-color: #6c5ce7
+        }
+
+        #newTaskTitle {
+            flex: 1 1 220px
+        }
+
+        #addTaskBtn {
+            font-family: inherit;
+            font-weight: 600;
+            font-size: .85rem;
+            padding: .6rem 1.2rem;
+            border: none;
+            border-radius: .7rem;
+            background: #6c5ce7;
+            color: #fff;
+            cursor: pointer
+        }
+
+        #addTaskBtn:disabled {
+            opacity: .6;
+            cursor: not-allowed
+        }
+
+        #addTaskMsg {
+            width: 100%;
+            margin: 0;
+            font-size: .78rem;
+            color: #7d7aa8
+        }
+
+        .task_delete {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #a09cc9;
+            display: flex;
+            align-items: center;
+            margin-left: .6rem
+        }
+
+        .task_delete:hover {
+            color: #e5484d
+        }
+
+        .task_item .task_delete span {
+            font-size: 1.2rem
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Sidebar Start -->
+        <aside>
+
+            <div class="top">
+                <div class="logo">
+                    <img src="logo.png" alt="Sadia Creative Lab Logo">
+                </div>
+
+                <div class="close">
+                    <span class="material-symbols-outlined">close</span>
+                </div>
+            </div>
+
+            <div class="sidebar">
+
+                <a href="#" class="active">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <h3>Dashboard</h3>
+                </a>
+
+                <a href="#">
+                    <span class="material-symbols-outlined">menu_book</span>
+                    <h3>My Subjects</h3>
+                </a>
+
+                <a href="#">
+                    <span class="material-symbols-outlined">description</span>
+                    <h3>Assignments</h3>
+                </a>
+
+                <a href="quizzes.html">
+                    <span class="material-symbols-outlined">quiz</span>
+                    <h3>Quizzes</h3>
+                </a>
+
+                <a href="#">
+                    <span class="material-symbols-outlined">calendar_month</span>
+                    <h3>Study Planner</h3>
+                </a>
+
+                <a href="#">
+                    <span class="material-symbols-outlined">calculate</span>
+                    <h3>GPA Calculator</h3>
+                </a>
+
+                <a href="#">
+                    <span class="material-symbols-outlined">monitoring</span>
+                    <h3>Progress</h3>
+                </a>
+
+                <a href="profile.html">
+                    <span class="material-symbols-outlined">person</span>
+                    <h3>My Profile</h3>
+                </a>
+
+            </div>
+        </aside>
+        <!-- Sidebar End -->
+
+
+        <!-- Main Section Start -->
+        <main>
+
+            <!-- Search Bar  and logout -->
+            <div class="search-bar">
+                <span class="material-symbols-outlined">search</span>
+                <input type="search" id="search" placeholder="Search tasks...">
+
+                <button id="logoutBtn" type="button">Logout</button>
+            </div>
+
+            <!-- Banner -->
+            <div class="banner">
+                <img src="banner.jpg" alt="Student Dashboard Banner">
+            </div>
+
+
+            <!-- Insight Cards -->
+            <div class="insight">
+
+                <!-- Total Subjects (FIX 6: 4 subjects are listed) -->
+                <div class="subjects">
+                    <span class="material-symbols-outlined">auto_stories</span>
+
+                    <div class="middle">
+                        <div class="left">
+                            <h1 id="totalSubjects">0</h1>
+                            <h3>Total Subjects</h3>
+                        </div>
+                        <small>Your Selected Subjects</small>
+                    </div>
+                </div>
+
+
+                <!-- Pending Assignments (FIX 5: linked to tasks) -->
+                <div class="pendingAssignments">
+                    <span class="material-symbols-outlined">description</span>
+
+                    <div class="middle">
+                        <div class="left">
+                            <h1 id="pendingAssignmentsCount">3</h1>
+                            <h3>Pending Assignments</h3>
+                        </div>
+                        <small>Last 7 Days</small>
+                    </div>
+                </div>
+
+
+                <!-- Completed Quizzes -->
+                <div class="upcomingQuizzes">
+                    <span class="material-symbols-outlined">quiz</span>
+
+                    <div class="middle">
+                        <div class="left">
+                            <h1 id="totalQuizzes">0</h1>
+                            <h3>Completed Quizzes</h3>
+                        </div>
+                        <small>All Time</small>
+                    </div>
+                </div>
+
+
+                <!-- Total Progress -->
+                <div class="totalProgress">
+
+                    <div class="middle">
+
+                        <div class="progress-circle">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="circle-bg" cx="50" cy="50" r="40"></circle>
+
+                                <circle class="circle-value" id="progressCircle" cx="50" cy="50" r="40">
+                                </circle>
+                            </svg>
+
+                            <div class="number" id="averageScore">0%</div>
+                        </div>
+
+                        <div class="left">
+                            <h3>Total Progress</h3>
+                            <small>Overall Performance</small>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Correct Answers -->
+                <div class="subjects">
+                    <span class="material-symbols-outlined">check_circle</span>
+
+                    <div class="middle">
+                        <div class="left">
+                            <h1 id="totalCorrect">0</h1>
+                            <h3>Correct Answers</h3>
+                        </div>
+                        <small>All Quizzes</small>
+                    </div>
+                </div>
+
+            </div>
+            <!-- Insight Cards End -->
+
+
+            <!-- Today's Tasks -->
+            <section class="Today_Task" id="tasks">
+
+                <!-- Task Header -->
+                <div class="task_header">
+                    <div>
+                        <span class="material-symbols-outlined">
+                            assignment_turned_in
+                        </span>
+                        <h3>Today's Tasks</h3>
+                    </div>
+
+                    <span id="taskCount">3 Tasks</span>
+                </div>
+
+                <!-- Task Summary -->
+
+                <!-- Task Summary -->
+                <div class="task_summary">
+
+                    <div class="task_total_card">
+                        <span class="material-symbols-outlined">assignment</span>
+                        <h2 id="totalTasks">0</h2>
+                        <p>Total Tasks</p>
+                    </div>
+
+                    <div class="task_completed_card">
+                        <span class="material-symbols-outlined">task_alt</span>
+                        <h2 id="completedTasks">0</h2>
+                        <p>Completed</p>
+                    </div>
+
+                    <div class="task_pending_card">
+                        <span class="material-symbols-outlined">pending_actions</span>
+                        <h2 id="pendingTasks">0</h2>
+                        <p>Pending</p>
+                    </div>
+
+                    <div class="task_progress_card">
+                        <span class="material-symbols-outlined">trending_up</span>
+                        <h2 id="taskPercentage">0%</h2>
+                        <p>Daily Progress</p>
+                    </div>
+
+                </div>
+
+                <!-- Task List -->
+                <div class="task_list" id="taskList">
+
+                    <!-- JavaScript will display today's tasks here -->
+
+                </div>
+
+                <!-- Add Task -->
+                <form class="add_task_form" id="addTaskForm">
+                    <input type="text" id="newTaskTitle" placeholder="Add a task, e.g. Chapter 2 Exercise"
+                        maxlength="80" required>
+                    <select id="newTaskSubject">
+                        <option value="Physics">Physics</option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Computer">Computer</option>
+                    </select>
+                    <input type="date" id="newTaskDate" required>
+                    <button type="submit" id="addTaskBtn">Add Task</button>
+                    <p id="addTaskMsg"></p>
+                </form>
+
+            </section>
+            <!-- Today's Tasks End -->
+
+
+            <!-- My Subjects -->
+            <section class="my_subject">
+
+                <div class="subjects_header">
+
+                    <div>
+                        <span class="material-symbols-outlined">auto_stories</span>
+                        <h3>My Subjects</h3>
+                    </div>
+
+                    <a href="#">View All &rarr;</a>
+
+                </div>
+
+
+                <!-- Physics -->
+                <div class="subject_item">
+
+                    <div class="phy_icon">
+                        <span class="material-symbols-outlined">public</span>
+                    </div>
+
+                    <div class="subject_info">
+                        <div class="subject_name">Physics</div>
+
+                        <div class="progress_bar">
+                            <div class="subject_progress physics_progress" id="physicsProgressBar"></div>
+                        </div>
+                    </div>
+
+                    <div class="percentage" id="physicsProgressText">0%</div>
+                    <div class="arrow">&rsaquo;</div>
+
+                </div>
+
+
+                <!-- Chemistry -->
+                <div class="subject_item">
+
+                    <div class="chem_icon">
+                        <span class="material-symbols-outlined">science</span>
+                    </div>
+
+                    <div class="subject_info">
+                        <div class="subject_name">Chemistry</div>
+
+                        <div class="progress_bar">
+                            <div class="subject_progress chemistry_progress" id="chemistryProgressBar"></div>
+                        </div>
+                    </div>
+
+                    <div class="percentage" id="chemistryProgressText">0%</div>
+                    <div class="arrow">&rsaquo;</div>
+
+                </div>
+
+
+                <!-- Maths -->
+                <div class="subject_item">
+
+                    <div class="math_icon">
+                        <span class="material-symbols-outlined">calculate</span>
+                    </div>
+
+                    <div class="subject_info">
+                        <div class="subject_name">Maths</div>
+
+                        <div class="progress_bar">
+                            <div class="subject_progress maths_progress" id="mathsProgressBar"></div>
+                        </div>
+                    </div>
+
+                    <div class="percentage" id="mathsProgressText">0%</div>
+                    <div class="arrow">&rsaquo;</div>
+
+                </div>
+
+
+                <!-- Computer -->
+                <div class="subject_item">
+
+                    <div class="comp_icon">
+                        <span class="material-symbols-outlined">desktop_windows</span>
+                    </div>
+
+                    <div class="subject_info">
+                        <div class="subject_name">Computer</div>
+
+                        <div class="progress_bar">
+                            <div class="subject_progress computer_progress" id="computerProgressBar"></div>
+                        </div>
+                    </div>
+
+                    <div class="percentage" id="computerProgressText">0%</div>
+                    <div class="arrow">&rsaquo;</div>
+
+                </div>
+
+            </section>
+            <!-- My Subjects End -->
+
+
+            <section class="performance_insights">
+                <div class="section_heading">
+                    <span class="material-symbols-outlined">insights</span>
+                    <h3>Performance Insights</h3>
+                </div>
+
+                <div class="performance_cards">
+
+                    <div class="performance_card">
+                        <span class="material-symbols-outlined">emoji_events</span>
+                        <div>
+                            <p>Best Performing Subject</p>
+                            <h4 id="bestSubject">--</h4>
+                            <span id="bestSubjectScore">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="performance_card">
+                        <span class="material-symbols-outlined">trending_up</span>
+                        <div>
+                            <p>Needs Improvement</p>
+                            <h4 id="weakSubject">--</h4>
+                            <span id="weakSubjectScore">0%</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- Recent Quiz Results -->
+            <section class="recent_results">
+
+                <div class="results_header">
+
+                    <div>
+                        <span class="material-symbols-outlined">assessment</span>
+                        <h3>Recent Quiz Results</h3>
+                    </div>
+
+                    <div class="results_controls">
+
+                        <select id="subjectFilter">
+                            <option value="all">All Subjects</option>
+                            <option value="Math">Math</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="Computer">Computer</option>
+                        </select>
+
+                        <button id="viewAllResultsBtn" type="button">
+                            View All
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div id="quizResultsList">
+                    <p class="results_message">Loading your quiz results...</p>
+                </div>
+
+            </section>
+
+
+        </main>
+        <!-- Main Section End -->
+
+
+        <!-- Right Section -->
+        <div class="right">
+
+            <div class="right_card">
+                <h3>Welcome Back, <span id="studentName">Student</span>!</h3>
+                <p id="studentEmail">Keep learning and achieve your study goals.</p>
+            </div>
+
+            <div class="right_card">
+                <h3>Quick Reminder</h3>
+                <p>Complete your pending assignments on time.</p>
+            </div>
+
+        </div>
+        <!-- Right Section End -->
+
+    </div>
+
+    <script type="module">
+
+        import { auth, db } from "./firebase/firebase-config.js";
+        import { logoutStudent } from "./firebase/auth.js";
+
+        import {
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+
+        import {
+            collection, getDocs, doc, getDoc, setDoc, addDoc, deleteDoc, updateDoc
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+        const studentName = document.getElementById("studentName");
+        const studentEmail = document.getElementById("studentEmail");
+        const logoutBtn = document.getElementById("logoutBtn");
+
+        let allQuizResults = [];
+        let showAllResults = false;
+
+        const subjectFilter = document.getElementById("subjectFilter");
+        const viewAllResultsBtn = document.getElementById("viewAllResultsBtn");
+
+
+        // Check login status
+        onAuthStateChanged(auth, async (user) => {
+
+            if (user) {
+
+                studentName.textContent = user.displayName || "Student";
+                studentEmail.textContent = user.email || "";
+
+                // Load this student's selected subjects
+                await loadStudentSubjectCount(user.uid);
+
+                // Load this student's quiz results
+                await loadQuizResults(user.uid);
+
+                // Load this student's tasks
+                await loadTasks(user.uid);
+
+            } else {
+
+                window.location.replace("login.html");
+
+            }
+
+        });
+
+
+        // Load quiz results from Firestore
+        async function loadQuizResults(userId) {
+
+            const resultsList = document.getElementById("quizResultsList");
+
+            try {
+
+                const resultsRef = collection(
+                    db,
+                    "users",
+                    userId,
+                    "quizResults"
+                );
+
+                const snapshot = await getDocs(resultsRef);
+
+                const results = snapshot.docs.map(document => ({
+                    id: document.id,
+                    ...document.data()
+                }));
+
+                // Sort newest results first
+                results.sort((a, b) => {
+                    const dateA = a.completedAt?.toMillis?.() || 0;
+                    const dateB = b.completedAt?.toMillis?.() || 0;
+                    return dateB - dateA;
+                });
+
+                // Update subject progress bars
+                updateSubjectProgress(results);
+
+                updatePerformanceInsights(results);
+
+                // Calculate dashboard statistics
+                const totalQuizzes = results.length;
+
+                const totalCorrect = results.reduce(
+                    (sum, result) => sum + (Number(result.correctAnswers) || 0),
+                    0
+                );
+
+                const averageScore = totalQuizzes > 0
+                    ? Math.round(
+                        results.reduce(
+                            (sum, result) => sum + (Number(result.percentage) || 0),
+                            0
+                        ) / totalQuizzes
+                    )
+                    : 0;
+
+                // Update dashboard cards
+                document.getElementById("totalQuizzes").textContent = totalQuizzes;
+
+                document.getElementById("totalCorrect").textContent = totalCorrect;
+
+                document.getElementById("averageScore").textContent =
+                    averageScore + "%";
+
+                // Update progress circle
+                const circle = document.getElementById("progressCircle");
+                const circumference = 251.2;
+
+                circle.style.strokeDasharray = circumference;
+                circle.style.strokeDashoffset =
+                    circumference - (averageScore / 100) * circumference;
+
+                // Store all results and display them
+                allQuizResults = results;
+
+                showAllResults = false;
+
+                viewAllResultsBtn.textContent = "View All";
+
+                renderQuizResults();
+            } catch (error) {
+
+                console.error("Error loading quiz results:", error);
+
+                resultsList.textContent =
+                    "Unable to load quiz results. Please refresh the page.";
+
+            }
+
+        }
+
+
+        function renderQuizResults() {
+
+            const resultsList = document.getElementById("quizResultsList");
+
+            const selectedSubject = subjectFilter.value;
+
+            // Filter results by subject
+            let filteredResults = allQuizResults.filter(result => {
+
+                if (selectedSubject === "all") {
+                    return true;
+                }
+
+                return String(result.subject || "").toLowerCase() ===
+                    selectedSubject.toLowerCase();
+
+            });
+
+            resultsList.innerHTML = "";
+
+            if (filteredResults.length === 0) {
+
+                resultsList.textContent =
+                    "No quiz results found for this subject.";
+
+                return;
+            }
+
+            // Show 5 results or all results
+            const visibleResults = showAllResults
+                ? filteredResults
+                : filteredResults.slice(0, 5);
+
+            visibleResults.forEach(result => {
+
+                const item = document.createElement("div");
+                item.className = "quiz_result_item";
+
+                const info = document.createElement("div");
+                info.className = "quiz_result_info";
+
+                const title = document.createElement("h4");
+
+                title.textContent =
+                    `${result.subject || "Quiz"} - ${result.chapterName || "Chapter"}`;
+
+                const details = document.createElement("p");
+
+                details.textContent =
+                    `${result.correctAnswers || 0} correct out of ${result.totalQuestions || 0} questions`;
+
+                // Format quiz completion date
+                const date = document.createElement("p");
+                date.className = "quiz_result_date";
+
+                const completedDate = result.completedAt?.toDate?.();
+
+                date.textContent = completedDate
+                    ? "Completed: " + completedDate.toLocaleDateString()
+                    : "Date unavailable";
+
+                const score = document.createElement("div");
+                score.className = "quiz_result_score";
+
+                score.textContent =
+                    `${result.score || 0}/${result.totalQuestions || 0}`;
+
+                const percentage = document.createElement("div");
+                percentage.className = "quiz_result_percentage";
+
+                percentage.textContent =
+                    `${Number(result.percentage) || 0}%`;
+
+                info.appendChild(title);
+                info.appendChild(details);
+                info.appendChild(date);
+
+                item.appendChild(info);
+                item.appendChild(score);
+                item.appendChild(percentage);
+
+                resultsList.appendChild(item);
+
+            });
+
+            // Update View All button
+            viewAllResultsBtn.textContent = showAllResults
+                ? "Show Less"
+                : "View All";
+
+        }
+
+        subjectFilter.addEventListener("change", () => {
+            showAllResults = false;
+            renderQuizResults();
+        });
+
+        viewAllResultsBtn.addEventListener("click", () => {
+            showAllResults = !showAllResults;
+            renderQuizResults();
+        });
+
+        // Update subject progress using Firebase quiz results
+        function updateSubjectProgress(results) {
+
+            const subjectSettings = {
+                physics: {
+                    bar: "physicsProgressBar",
+                    text: "physicsProgressText"
+                },
+                chemistry: {
+                    bar: "chemistryProgressBar",
+                    text: "chemistryProgressText"
+                },
+                math: {
+                    bar: "mathsProgressBar",
+                    text: "mathsProgressText"
+                },
+                computer: {
+                    bar: "computerProgressBar",
+                    text: "computerProgressText"
+                }
+            };
+
+            const subjectTotals = {
+                physics: { total: 0, count: 0 },
+                chemistry: { total: 0, count: 0 },
+                math: { total: 0, count: 0 },
+                computer: { total: 0, count: 0 }
+            };
+
+            // Calculate average percentage for each subject
+            results.forEach(result => {
+
+                const subject = String(result.subject || "")
+                    .trim()
+                    .toLowerCase();
+
+                if (subjectTotals[subject] &&
+                    Number.isFinite(Number(result.percentage))) {
+
+                    subjectTotals[subject].total +=
+                        Number(result.percentage);
+
+                    subjectTotals[subject].count++;
+
+                }
+
+            });
+
+            // Update progress bars
+            Object.keys(subjectSettings).forEach(subject => {
+
+                const settings = subjectSettings[subject];
+                const data = subjectTotals[subject];
+
+                const average = data.count > 0
+                    ? Math.round(data.total / data.count)
+                    : 0;
+
+                const bar = document.getElementById(settings.bar);
+                const text = document.getElementById(settings.text);
+
+                if (bar && text) {
+
+                    bar.style.width = average + "%";
+                    text.textContent = average + "%";
+
+                }
+
+            });
+
+        }
+
+
+        function updatePerformanceInsights(results) {
+
+            const subjects = {
+                Physics: [],
+                Chemistry: [],
+                Math: [],
+                Computer: []
+            };
+
+            // Collect quiz percentages for each subject
+            results.forEach(result => {
+
+                const subject = String(result.subject || "")
+                    .trim()
+                    .toLowerCase();
+
+                const percentage = Number(result.percentage);
+
+                if (Number.isFinite(percentage)) {
+
+                    if (subjects[subject.charAt(0).toUpperCase() + subject.slice(1)]) {
+
+                        subjects[subject.charAt(0).toUpperCase() + subject.slice(1)]
+                            .push(percentage);
+
+                    }
+
+                }
+
+            });
+
+            // Calculate average percentage
+            const averages = {};
+
+            Object.keys(subjects).forEach(subject => {
+
+                const scores = subjects[subject];
+
+                if (scores.length > 0) {
+
+                    averages[subject] = Math.round(
+                        scores.reduce((sum, score) => sum + score, 0) /
+                        scores.length
+                    );
+
+                }
+
+            });
+
+            const availableSubjects = Object.keys(averages);
+
+            const bestSubject = availableSubjects.length > 0
+                ? availableSubjects.reduce((a, b) =>
+                    averages[a] >= averages[b] ? a : b)
+                : null;
+
+            const weakSubject = availableSubjects.length > 0
+                ? availableSubjects.reduce((a, b) =>
+                    averages[a] <= averages[b] ? a : b)
+                : null;
+
+            document.getElementById("bestSubject").textContent =
+                bestSubject || "--";
+
+            document.getElementById("bestSubjectScore").textContent =
+                bestSubject ? averages[bestSubject] + "%" : "0%";
+
+            document.getElementById("weakSubject").textContent =
+                weakSubject || "--";
+
+            document.getElementById("weakSubjectScore").textContent =
+                weakSubject ? averages[weakSubject] + "%" : "0%";
+        }
+
+
+
+        // Logout
+        logoutBtn.addEventListener("click", async () => {
+
+            logoutBtn.disabled = true;
+            logoutBtn.textContent = "Logging out...";
+
+            try {
+
+                await logoutStudent();
+
+                window.location.replace("login.html");
+
+            } catch (error) {
+
+                console.error("Logout error:", error);
+
+                alert("Logout failed. Please try again.");
+
+                logoutBtn.disabled = false;
+                logoutBtn.textContent = "Logout";
+
+            }
+
+        });
+
+        // Load Student's Selected Subjects
+
+        async function loadStudentSubjectCount(userId) {
+
+            try {
+
+                const profileRef = doc(
+                    db,
+                    "users",
+                    userId,
+                    "settings",
+                    "academicProfile"
+                );
+
+                const profileSnapshot = await getDoc(profileRef);
+
+                if (profileSnapshot.exists()) {
+
+                    const profile = profileSnapshot.data();
+
+                    const subjects = profile.selectedSubjects || [];
+
+                    document.getElementById("totalSubjects").textContent =
+                        subjects.length;
+
+                } else {
+
+                    document.getElementById("totalSubjects").textContent = 0;
+
+                }
+
+            } catch (error) {
+
+                console.error("Error loading selected subjects:", error);
+
+            }
+
+        }
+
+
+        // =================================
+        // TODAY'S TASKS FUNCTIONALITY
+        // =================================
+
+        const taskList = document.getElementById("taskList");
+        const searchInput = document.getElementById("search");
+
+        let currentTaskUserId = null;
+        let studentTasks = [];
+
+
+        // Get a date in local format: YYYY-MM-DD
+        function getLocalDate(date = new Date()) {
+
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, "0");
+            const day = String(date.getDate()).padStart(2, "0");
+
+            return `${year}-${month}-${day}`;
+        }
+
+
+        // Get tomorrow's date in local format
+        function getTomorrowDate() {
+
+            const t = new Date();
+            t.setDate(t.getDate() + 1);
+
+            return getLocalDate(t);
+        }
+
+
+        // FIX 1: Label for the due date (Today / Tomorrow / Overdue / date)
+        function getDueLabel(dueDate) {
+
+            const today = getLocalDate();
+            const tomorrow = getTomorrowDate();
+
+            if (dueDate === today) return "Today";
+            if (dueDate === tomorrow) return "Tomorrow";
+            if (dueDate < today) return "Carried over";
+
+            return dueDate;
+        }
+
+
+        // Get CSS class according to subject
+        function getSubjectClass(subject) {
+
+            const name = String(subject || "").toLowerCase();
+
+            if (name.includes("physics")) return "physics";
+
+            if (name.includes("chemistry")) return "chemistry";
+
+            if (name.includes("math")) return "mathematics";
+
+            if (name.includes("computer")) return "computer";
+
+            if (name.includes("biology")) return "biology";
+
+            return "";
+        }
+
+
+        // Load tasks from Firestore
+        async function loadTasks(userId) {
+
+            currentTaskUserId = userId;
+
+            try {
+
+                const tasksRef = collection(
+                    db,
+                    "users",
+                    userId,
+                    "tasks"
+                );
+
+                let snapshot = await getDocs(tasksRef);
+
+                // Store tasks locally
+                studentTasks = snapshot.docs.map(document => ({
+                    id: document.id,
+                    ...document.data()
+                }));
+
+                // Display tasks
+                renderTodayTasks();
+
+            } catch (error) {
+
+                console.error("Error loading tasks:", error);
+
+                taskList.textContent =
+                    "Unable to load tasks. Please check your connection and Firebase permissions.";
+
+            }
+
+        }
+
+
+        // Display today's tasks
+        function renderTodayTasks() {
+
+            taskList.innerHTML = "";
+
+            const today = getLocalDate();
+            const tomorrow = getTomorrowDate();
+
+            // Show today's tasks + unfinished tasks from earlier days.
+            // Finished tasks from earlier days disappear; unfinished ones
+            // come back unchecked on the new day.
+            const todayTasks = studentTasks
+                .filter(task => {
+                    const due = String(task.dueDate || "");
+
+                    return (
+                        due === today ||
+                        (due && due < today && !task.completed)
+                    );
+                })
+                .sort((a, b) =>
+                    String(a.dueDate || "").localeCompare(String(b.dueDate || ""))
+                );
+
+            if (todayTasks.length === 0) {
+
+                taskList.textContent = "No tasks for today. Add one below.";
+
+            }
+
+            todayTasks.forEach(task => {
+
+                const taskItem = document.createElement("div");
+
+                taskItem.className = "task_item " + getSubjectClass(task.subject);
+                if (task.completed) {
+                    taskItem.classList.add("completed");
+                }
+
+                // Checkbox
+                const checkbox = document.createElement("input");
+
+                checkbox.type = "checkbox";
+                checkbox.className = "task_checkbox";
+                checkbox.checked = Boolean(task.completed);
+                checkbox.dataset.taskId = task.id;
+
+                // Subject icon
+                const icon = document.createElement("div");
+
+                icon.className = "task_icon";
+
+                const subjectShortNames = {
+                    Physics: "Phy",
+                    Chemistry: "Chem",
+                    Mathematics: "Math",
+                    Math: "Math",
+                    Computer: "Comp",
+                    "Computer Science": "CS",
+                    Biology: "Bio"
+                };
+                icon.textContent =
+                    subjectShortNames[task.subject] || "Task";
+
+                // Task details
+                const content = document.createElement("div");
+                content.className = "task_content";
+
+                const title = document.createElement("h3");
+                title.textContent = task.title;
+
+                const subject = document.createElement("p");
+                subject.textContent = task.subject;
+
+                content.appendChild(title);
+                content.appendChild(subject);
+
+                // Due date
+                const time = document.createElement("div");
+                time.className = "task_time";
+
+                const timeIcon = document.createElement("span");
+                timeIcon.className = "material-symbols-outlined";
+                timeIcon.textContent = "schedule";
+
+                // FIX 3: real due label instead of hardcoded "Today"
+                const timeText = document.createElement("h3");
+                timeText.textContent = getDueLabel(task.dueDate);
+
+                time.appendChild(timeIcon);
+                time.appendChild(timeText);
+
+                // Add elements to task item
+                taskItem.appendChild(checkbox);
+                taskItem.appendChild(icon);
+                taskItem.appendChild(content);
+                taskItem.appendChild(time);
+
+                // Delete button
+                const del = document.createElement("button");
+                del.type = "button";
+                del.className = "task_delete";
+                del.dataset.taskId = task.id;
+                del.title = "Delete task";
+                del.innerHTML = '<span class="material-symbols-outlined">delete</span>';
+                taskItem.appendChild(del);
+
+                taskList.appendChild(taskItem);
+
+            });
+
+            updateTaskCounts();
+
+            // Keep the search filter applied after re-rendering
+            applyTaskSearch();
+
+        }
+
+
+        // Update task statistics
+        function updateTaskCounts() {
+
+            const checkboxes = taskList.querySelectorAll(
+                ".task_checkbox"
+            );
+
+            const total = checkboxes.length;
+
+            const completed = taskList.querySelectorAll(
+                ".task_checkbox:checked"
+            ).length;
+
+            const pending = total - completed;
+
+            document.getElementById("totalTasks").textContent = total;
+
+            document.getElementById("completedTasks").textContent =
+                completed;
+
+            document.getElementById("pendingTasks").textContent =
+                pending;
+
+            const percentage = total > 0
+                ? Math.round((completed / total) * 100)
+                : 0;
+
+            document.getElementById("taskPercentage").textContent =
+                percentage + "%";
+
+            document.getElementById("taskCount").textContent =
+                total + (total === 1 ? " Task" : " Tasks");
+
+            // FIX 5: Pending Assignments card follows the real task data
+            const pendingCard = document.getElementById("pendingAssignmentsCount");
+
+            if (pendingCard) {
+                pendingCard.textContent =
+                    studentTasks.filter(t => !t.completed).length;
+            }
+
+        }
+
+
+        // FIX 6: Search bar filters the visible tasks
+        function applyTaskSearch() {
+
+            const q = searchInput.value.trim().toLowerCase();
+
+            taskList.querySelectorAll(".task_item").forEach(item => {
+
+                item.style.display =
+                    item.textContent.toLowerCase().includes(q) ? "" : "none";
+
+            });
+
+        }
+
+        searchInput.addEventListener("input", applyTaskSearch);
+
+
+        // Save checkbox status in Firestore
+        taskList.addEventListener("change", async (event) => {
+
+            const checkbox = event.target;
+
+            if (!checkbox.classList.contains("task_checkbox")) {
+                return;
+            }
+
+            if (!currentTaskUserId) {
+                return;
+            }
+
+            const taskId = checkbox.dataset.taskId;
+            const completed = checkbox.checked;
+
+            const taskItem = checkbox.closest(".task_item");
+
+            // Prevent multiple clicks while saving
+            checkbox.disabled = true;
+
+            // Update appearance and local data immediately
+            taskItem.classList.toggle("completed", completed);
+
+            studentTasks = studentTasks.map(task =>
+                task.id === taskId
+                    ? { ...task, completed: completed }
+                    : task
+            );
+
+            updateTaskCounts();
+
+            try {
+
+                await updateDoc(
+                    doc(
+                        db,
+                        "users",
+                        currentTaskUserId,
+                        "tasks",
+                        taskId
+                    ),
+                    {
+                        completed: completed
+                    }
+                );
+
+            } catch (error) {
+
+                console.error("Error saving task:", error);
+
+                alert("Unable to save task. Please try again.");
+
+                // Reload from Firestore to restore the real state
+                await loadTasks(currentTaskUserId);
+
+            } finally {
+
+                // FIX 4: always re-enable the checkbox
+                checkbox.disabled = false;
+
+            }
+
+        });
+
+
+        // =================================
+        // ADD / DELETE TASKS
+        // =================================
+
+        const addTaskForm = document.getElementById("addTaskForm");
+        const newTaskTitle = document.getElementById("newTaskTitle");
+        const newTaskSubject = document.getElementById("newTaskSubject");
+        const newTaskDate = document.getElementById("newTaskDate");
+        const addTaskBtn = document.getElementById("addTaskBtn");
+        const addTaskMsg = document.getElementById("addTaskMsg");
+
+        newTaskDate.value = getLocalDate();
+
+        addTaskForm.addEventListener("submit", async (event) => {
+
+            event.preventDefault();
+
+            const title = newTaskTitle.value.trim();
+            const dueDate = newTaskDate.value || getLocalDate();
+
+            if (!title || !currentTaskUserId) {
+                return;
+            }
+
+            addTaskBtn.disabled = true;
+            addTaskMsg.textContent = "";
+
+            try {
+
+                const newTask = {
+                    title: title,
+                    subject: newTaskSubject.value,
+                    dueDate: dueDate,
+                    completed: false
+                };
+
+                const ref = await addDoc(
+                    collection(db, "users", currentTaskUserId, "tasks"),
+                    newTask
+                );
+
+                studentTasks.push({ id: ref.id, ...newTask });
+
+                newTaskTitle.value = "";
+
+                renderTodayTasks();
+
+                if (dueDate !== getLocalDate()) {
+                    addTaskMsg.textContent =
+                        "Task saved for " + dueDate + ". It will appear in your list on that day.";
+                }
+
+            } catch (error) {
+
+                console.error("Error adding task:", error);
+                addTaskMsg.textContent = "Unable to add task. Please try again.";
+
+            } finally {
+
+                addTaskBtn.disabled = false;
+
+            }
+
+        });
+
+
+        // Delete a task
+        taskList.addEventListener("click", async (event) => {
+
+            const button = event.target.closest(".task_delete");
+
+            if (!button || !currentTaskUserId) {
+                return;
+            }
+
+            const taskId = button.dataset.taskId;
+
+            button.disabled = true;
+
+            try {
+
+                await deleteDoc(
+                    doc(db, "users", currentTaskUserId, "tasks", taskId)
+                );
+
+                studentTasks = studentTasks.filter(task => task.id !== taskId);
+
+                renderTodayTasks();
+
+            } catch (error) {
+
+                console.error("Error deleting task:", error);
+                alert("Unable to delete task. Please try again.");
+                button.disabled = false;
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

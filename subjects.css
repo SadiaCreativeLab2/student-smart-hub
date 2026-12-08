@@ -1,0 +1,205 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #F5F6FA;
+    color: #292640;
+}
+
+.subjects-page {
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+/* Page Header */
+
+.page-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.back-link {
+    display: inline-block;
+    color: #6C5CE7;
+    text-decoration: none;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.page-header h1 {
+    font-size: 30px;
+    color: #5145B5;
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    color: #77738B;
+    font-size: 14px;
+}
+
+/* Academic Section */
+
+.academic-section,
+.subjects-section {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.academic-section h2,
+.subjects-section h2 {
+    font-size: 20px;
+    color: #5145B5;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #DDD9F2;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    background: #FAF9FF;
+    cursor: pointer;
+}
+
+.form-group select:focus {
+    border-color: #6C5CE7;
+}
+
+/* Subject List */
+
+.subjects-section > p {
+    color: #77738B;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+#subjectsList {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.subject-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #E5E1F5;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.subject-card:hover {
+    border-color: #6C5CE7;
+    background: #F8F6FF;
+}
+
+.subject-card input {
+    width: 17px;
+    height: 17px;
+    accent-color: #6C5CE7;
+    cursor: pointer;
+}
+
+.subject-card span {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.subject-card:has(input:checked) {
+    background: #F0EDFF;
+    border-color: #6C5CE7;
+}
+
+.empty-message {
+    grid-column: 1 / -1;
+    padding: 25px;
+    text-align: center;
+    color: #88849A;
+    background: #FAF9FF;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+#selectedCount {
+    margin-top: 20px;
+    color: #5145B5;
+    font-weight: 600;
+}
+
+/* Save Button */
+
+.save-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+#saveSubjectsBtn {
+    background: linear-gradient(135deg, #6C5CE7, #5145B5);
+    color: white;
+    border: none;
+    padding: 13px 35px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#saveSubjectsBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(108, 92, 231, 0.25);
+}
+
+#saveMessage {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    .subjects-page {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .page-header h1 {
+        font-size: 23px;
+    }
+
+    #subjectsList {
+        grid-template-columns: 1fr;
+    }
+
+    .academic-section,
+    .subjects-section {
+        padding: 18px;
+    }
+}

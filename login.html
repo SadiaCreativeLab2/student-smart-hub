@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login | Smart Student Hub</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+            <div class="logo">🎓</div>
+
+            <h1>Welcome Back!</h1>
+            <p class="subtitle">Login to continue your learning journey.</p>
+
+            <form id="loginForm">
+
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit" id="loginBtn">
+                    Login to Account
+                </button>
+
+                <p id="message" aria-live="polite"></p>
+
+            </form>
+
+            <p class="register-text">
+                Don't have an account?
+                <a href="register.html">Register Now</a>
+            </p>
+
+            <a href="index.html" class="home-link">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+    <script type="module">
+
+        import { loginStudent } from "./firebase/auth.js";
+
+        const form = document.getElementById("loginForm");
+        const message = document.getElementById("message");
+        const loginBtn = document.getElementById("loginBtn");
+
+        form.addEventListener("submit", async (event) => {
+
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            message.textContent = "";
+
+            loginBtn.disabled = true;
+            loginBtn.textContent = "Logging in...";
+
+            try {
+
+                await loginStudent(email, password);
+
+                message.textContent = "Login successful! Redirecting...";
+                message.className = "success";
+
+                setTimeout(() => {
+                    window.location.href = "index.html";
+                }, 1000);
+
+            } catch (error) {
+
+                message.textContent = error.message;
+                message.className = "error";
+
+            } finally {
+
+                loginBtn.disabled = false;
+                loginBtn.textContent = "Login to Account";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

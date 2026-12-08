@@ -1,0 +1,399 @@
+:root {
+    /* Primary Purple Colors */
+    --primary-color: #6C5CE7;
+    --primary-light: #8B7CF6;
+    --primary-dark: #5145B5;
+    --secondary-color: #A78BFA;
+
+    /* Background Colors */
+    --bg-color: #F7F8FF;
+    --sidebar-bg: #F0F2FF;
+    --card-bg: #FFFFFF;
+
+    /* Text Colors */
+    --text-primary: #111B5E;
+    --text-secondary: #52639B;
+    --text-muted: #7B87B5;
+
+    /* Accent Colors */
+    --success-color: #22C55E;
+    --danger-color: #EF4444;
+    --warning-color: #F59E0B;
+    --info-color: #3B82F6;
+    --pink-color: #EC4899;
+    --orange-color: #F97316;
+
+    /* Icon tile backgrounds (soft) + icon colors (strong) */
+    --math-bg: #E3DCFA;
+    --math-icon: #6B4FD8;
+
+    --physics-bg: #DCEAFD;
+    --physics-icon: #2F6FE4;
+
+    --cs-bg: #E6E0FA;
+    --cs-icon: #5A3FD0;
+
+    --english-bg: #FFD9E6;
+    --english-icon: #F0366B;
+
+    --chemistry-bg: #FFE8C7;
+    --chemistry-icon: #F5921B;
+
+    --biology-bg: #D6F4E4;
+    --biology-icon: #2EB872;
+
+    /* Supporting UI colors */
+    --heading: #1E2A78;
+    --subtext: #6B7280;
+    --card-bg: #FFFFFF;
+    --card-border: #E6E8F2;
+    --page-bg: #F7F8FD;
+    --btn-bg: #E9E5FC;
+    --btn-text: #4B3FD1;
+
+    /* Borders & Shadows */
+    --border-color: #E4E9FF;
+    --card-shadow: 0 4px 15px rgba(81, 69, 181, 0.06);
+
+    /* Gradients */
+    --primary-gradient: linear-gradient(135deg, #6C5CE7, #A78BFA);
+    --banner-gradient: linear-gradient(110deg, #6250E8, #C4A5FF);
+
+    /* Typography */
+    --font-family: 'Poppins', sans-serif;
+
+    /* Layout */
+    --sidebar-width: 250px;
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: 0;
+    list-style: none;
+    appearance: none;
+}
+
+body {
+
+    font-family: 'Poppins', sans-serif;
+    width: 100%;
+    height: 100vh;
+    font-size: 0.88rem;
+    user-select: none;
+    overflow-x: hidden;
+    background: var(--bg-color);
+}
+
+.dashboard_container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+
+}
+
+.logo {
+    /* width: auto;
+    height: auto; */
+    /* gap: 10px; */
+    display: flex;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.logo h2 {
+    color: var(--text-primary);
+    /* padding: 12px; */
+    font-size: 20px;
+    /* display:inline; */
+}
+
+.logo span {
+    color: var(--primary-color);
+    padding: 12px;
+    display: flex;
+    font-size: 5rem;
+}
+
+.logo .txt {
+    font-size: 16px;
+    font-weight: 600;
+    /* padding: 12px; */
+    display: block;
+}
+
+
+/* .material-symbols-outlined {
+    font-size: 32px;
+    color:var(--primary-color);
+    vertical-align: middle;
+} */
+
+aside {
+    width: 250px;
+    min-width: 250px;
+    min-height: 100vh;
+    background: var(--sidebar-bg);
+    padding: 25px 25px;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+aside h3 {
+    font-weight: 400;
+}
+
+aside .sidebar a {
+    display: flex;
+    color: var(--text-secondary);
+    align-items: center;
+    padding: 13px 12px;
+    border-radius: 10px;
+    transition: all 0.1s ease-in;
+}
+
+aside .sidebar a span {
+    font-size: 1.6rem;
+    transition: all 0.1s ease-in;
+}
+
+/* aside .sidebar a:last-child {
+    position: absolute;
+    bottom: 1rem;
+    width: 100%;
+} */
+
+aside .sidebar a:hover {
+    color: var(--primary-color);
+    /* background: var(--primary-light); */
+}
+
+
+aside .sidebar a:hover span {
+    margin-left: 1rem;
+    transition: .4s ease;
+}
+
+aside .sidebar a.active{
+    background: var(--clr-primary-light);
+    color: var(--clr-primary-dark);
+    margin-left: 0;
+    border-left: 5px solid var(--clr-primary);
+}
+
+.banner {
+    width: 100%;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.banner {
+  width: 100%;
+  border-radius: 30px;
+  overflow: hidden;
+  padding: 50px 20px;
+}
+
+.banner img {
+  display: block;      /* removes the small gap under inline images */
+  width: 100%;
+  height: auto;
+  border-radius: 50px; /* optional, overflow:hidden already clips it */
+}
+
+.all-cards {
+    background: var(--bg-color);
+    padding: 20px;
+    /* border: 1px solid; */
+}
+
+.all-cards h2 {
+    text-decoration: none;
+    font-size: 20px;
+}
+
+.all-cards h3 {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.subject-grid {
+    /* background: var(--card-bg); */
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    gap: 30px;
+    align-items: center;
+    justify-content: center;
+    /* border: 2px solid; */
+}
+
+.subject-card {
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    padding: 24px;
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+
+}
+
+.subject-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--primary-color);
+}
+
+.icon-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+.icon-circle .material-icons-round {
+    font-size: 32px;
+}
+
+.math {
+    background: var(--math-bg);
+    color: var(--math-icon);
+}
+
+.physics {
+    background: var(--physics-bg);
+    color: var(--physics-icon);
+}
+
+.cs {
+    background: var(--cs-bg);
+    color: var(--cs-icon);
+}
+
+.english {
+    background: var(--english-bg);
+    color: var(--english-icon);
+}
+
+.chemistry {
+    background: var(--chemistry-bg);
+    color: var(--chemistry-icon);
+}
+
+.biology {
+    background: var(--biology-bg);
+    color: var(--biology-icon);
+}
+
+.subject-card h3 {
+    margin: 16px 0 4px;
+    color: var(--text-primary);
+    font-size: 20px;
+}
+
+.subject-card p {
+    margin: 0 0 16px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.start-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 0;
+    border-radius: 50px;
+    background: var(--secondary-color);
+    color: var(--primary-dark);
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.start-btn .material-icons-round {
+    font-size: 18px;
+}
+
+.start-btn:hover {
+    background: var(--primary-dark);
+    color: var(--bg-color);
+}
+/*
+/* Tablet 
+@media (max-width: 992px) {
+    aside {
+        width: 200px;
+        min-width: 200px;
+        padding: 20px 15px;
+    }
+
+    .logo span {
+        font-size: 3.5rem;
+    }
+} */
+
+/* Phone
+@media (max-width: 768px) {
+    .dashboard_container {
+        flex-direction: column;
+    }
+
+    aside {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 12px 15px;
+    }
+
+    .logo {
+        margin-bottom: 12px;
+    }
+
+    .logo span {
+        font-size: 3rem;
+        padding: 6px;
+    }
+
+    /* sidebar becomes a horizontal scrolling menu 
+    .sidebar {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 6px;
+    }
+
+    .sidebar a {
+        flex-shrink: 0;
+        padding: 10px 14px;
+    }
+
+    aside .sidebar a:hover span {
+        margin-left: 0;
+    }
+
+    /* the slide effect looks odd in a row 
+
+    main {
+        padding: 12px;
+    }
+
+    .all-cards {
+        padding: 12px;
+    }
+
+    .all-cards h2 {
+        font-size: 18px;
+    }
+} */

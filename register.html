@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | Smart Student Hub</title>
+    <link rel="stylesheet" href="register.css">
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <div class="register-card">
+
+            <div class="logo">🎓</div>
+
+            <h1>Create Account</h1>
+            <p class="subtitle">Join Smart Student Hub and start learning!</p>
+
+            <form id="registerForm">
+
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Enter your full name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="At least 6 characters" minlength="6" required>
+
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="Enter password again" required>
+
+                <button type="submit" id="registerBtn">Create Account</button>
+
+                <p id="message" aria-live="polite"></p>
+
+            </form>
+
+            <p class="login-text">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </p>
+
+            <a href="index.html" class="home-link">← Back to Home</a>
+
+        </div>
+
+    </div>
+
+    <script type="module">
+
+        import { registerStudent } from "./firebase/auth.js";
+
+        const form = document.getElementById("registerForm");
+        const message = document.getElementById("message");
+        const registerBtn = document.getElementById("registerBtn");
+
+        form.addEventListener("submit", async (event) => {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            message.textContent = "";
+
+            if (name.length < 2) {
+                message.textContent = "Please enter your full name.";
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                message.textContent = "Passwords do not match.";
+                return;
+            }
+
+            registerBtn.disabled = true;
+            registerBtn.textContent = "Creating Account...";
+
+            try {
+
+                await registerStudent(name, email, password);
+
+                message.textContent = "Account created successfully!";
+
+                message.className = "success";
+
+                setTimeout(() => {
+                    window.location.href = "login.html";
+                }, 1500);
+
+            } catch (error) {
+
+                message.textContent = error.message;
+                message.className = "error";
+
+            } finally {
+
+                registerBtn.disabled = false;
+                registerBtn.textContent = "Create Account";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

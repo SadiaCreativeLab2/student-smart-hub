@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Class 9 Math Quiz | Smart Student Hub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+    <link rel="stylesheet" href="physics.css">
+</head>
+
+<body>
+    <!-- Main Quiz Container -->
+    <div class="quiz-container" id="quiz">
+
+        <!-- Quiz Header -->
+        <header class="quiz-header">
+
+            <h1 class="quiz-title">Class 9 Physics Quiz</h1>
+
+            <div class="quiz-timer">
+                <span class="material-symbols-outlined">timer</span>
+                <p class="time-duration" id="timer">15s</p>
+
+                <button id="sound-toggle" class="icon-btn" type="button" title="Toggle sound" aria-label="Toggle sound">
+                    <span class="material-symbols-outlined">volume_up</span>
+                </button>
+            </div>
+
+        </header>
+
+        <!-- Progress: question number, live score, time bar -->
+        <div class="quiz-progress">
+            <span id="question-count">Question 1 of 1</span>
+            <span id="live-score">Score: 0</span>
+        </div>
+        <div class="time-track" aria-hidden="true">
+            <div class="time-fill" id="time-bar"></div>
+        </div>
+
+        <!-- Quiz Questions -->
+        <div class="quiz-content">
+            <h2 id="question">Loading question...</h2>
+
+            <ul class="options">
+                <li>
+                    <input type="radio" name="answer" id="a" class="answer">
+                    <label for="a" id="a_text">Option A</label>
+                </li>
+
+                <li>
+                    <input type="radio" name="answer" id="b" class="answer">
+                    <label for="b" id="b_text">Option B</label>
+                </li>
+
+                <li>
+                    <input type="radio" name="answer" id="c" class="answer">
+                    <label for="c" id="c_text">Option C</label>
+                </li>
+
+                <li>
+                    <input type="radio" name="answer" id="d" class="answer">
+                    <label for="d" id="d_text">Option D</label>
+                </li>
+            </ul>
+
+            <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-footer">
+            <button id="submit" class="btn" type="button">Submit</button>
+        </div>
+
+    </div>
+
+    <!-- Result scorecard (shown when the quiz ends) -->
+    <div class="result-overlay" id="result" hidden>
+        <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="result-title">
+            <div class="result-ring" id="result-ring"><span id="result-percent">0%</span></div>
+            <h2 id="result-title">Quiz Completed!</h2>
+            <p id="result-message"></p>
+
+            <div class="result-stats">
+                <div><b id="r-correct">0</b><span>Correct</span></div>
+                <div><b id="r-wrong">0</b><span>Wrong</span></div>
+                <div><b id="r-total">0</b><span>Total</span></div>
+            </div>
+
+            <button class="btn" id="retry" type="button">Try Again</button>
+            <a class="btn btn-ghost" href="physics chapters.html">Choose Another Chapter</a>
+            <a class="btn btn-ghost" href="index.html">Back to Dashboard</a>
+        </div>
+    </div>
+
+    <script type="module" src="physics.js"></script>
+</body>
+
+</html>

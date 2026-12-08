@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Subjects | Smart Student Hub</title>
+
+    <link rel="stylesheet" href="subjects.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <main class="subjects-page">
+
+        <!-- Page Header -->
+        <header class="page-header">
+
+            <a href="index.html" class="back-link">
+                ← Back to Dashboard
+            </a>
+
+            <h1>Choose Your Subjects</h1>
+
+            <p>
+                Set up your academic profile and select the subjects
+                you want to study.
+            </p>
+
+        </header>
+
+
+        <!-- Academic Information -->
+        <section class="academic-section">
+
+            <h2>Academic Information</h2>
+
+            <!-- Board -->
+            <div class="form-group">
+
+                <label for="board">Select Board</label>
+
+                <select id="board">
+                    <option value="Punjab Board">Punjab Board</option>
+                </select>
+
+            </div>
+
+
+            <!-- Class -->
+            <div class="form-group">
+
+                <label for="studentClass">Select Class</label>
+
+                <select id="studentClass">
+
+                    <option value="">Choose Class</option>
+
+                    <option value="9">Class 9</option>
+
+                    <option value="10">Class 10</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Group -->
+            <div class="form-group">
+
+                <label for="studentGroup">Select Group</label>
+
+                <select id="studentGroup">
+
+                    <option value="">Choose Group</option>
+
+                    <option value="Science">Science</option>
+
+                    <option value="Arts">Arts</option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+
+        <!-- Available Subjects -->
+        <section class="subjects-section">
+
+            <h2>Available Subjects</h2>
+
+            <p>
+                Select the subjects you want to include in your
+                personal study dashboard.
+            </p>
+
+            <div id="subjectsList">
+
+                <div class="empty-message">
+                    Please select your class and group to view subjects.
+                </div>
+
+            </div>
+
+            <p id="selectedCount">
+                Selected Subjects: 0
+            </p>
+
+        </section>
+
+
+        <!-- Save Button -->
+        <div class="save-section">
+
+            <button type="button" id="saveSubjectsBtn">
+                Save My Subjects
+            </button>
+
+            <p id="saveMessage"></p>
+
+        </div>
+
+    </main>
+    <script type="module" src="subjects.js"></script>
+
+</body>
+
+</html>

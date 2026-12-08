@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Smart Student Hub</title>
+    <link rel="stylesheet" href="profile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+
+<body>
+    <main class="profile-container">
+        <header class="top-bar">
+            <a href="index.html" class="back-link">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Back to Dashboard
+            </a>
+            <h2>My Profile</h2>
+        </header>
+
+        <section class="profile-card">
+            <div class="profile-icon">
+                <span class="material-symbols-outlined">person</span>
+            </div>
+
+            <h1 id="profileName">Loading...</h1>
+            <p id="profileEmail" class="email">Please wait...</p>
+
+            <div class="profile-details">
+                <div class="detail">
+                    <span class="material-symbols-outlined">person</span>
+                    <div>
+                        <small>Full Name</small>
+                        <p id="detailName">Loading...</p>
+                    </div>
+                </div>
+
+                <div class="detail">
+                    <span class="material-symbols-outlined">mail</span>
+                    <div>
+                        <small>Email Address</small>
+                        <p id="detailEmail">Loading...</p>
+                    </div>
+                </div>
+
+                <div class="detail">
+                    <span class="material-symbols-outlined">calendar_month</span>
+                    <div>
+                        <small>Account Created</small>
+                        <p id="createdAt">Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <form id="profileForm">
+                <label for="nameInput">Update Your Name</label>
+                <input
+                    type="text"
+                    id="nameInput"
+                    placeholder="Enter your full name"
+                    required
+                    minlength="2"
+                >
+                <button type="submit" id="saveBtn">Save Changes</button>
+                <p id="message" role="status"></p>
+            </form>
+
+            <button type="button" id="logoutBtn" class="logout-btn">
+                <span class="material-symbols-outlined">logout</span>
+                Logout
+            </button>
+        </section>
+    </main>
+
+    <script type="module">
+        import { auth, db } from "./firebase/firebase-config.js";
+
+        import {
+            onAuthStateChanged,
+            updateProfile,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+        import {
+            doc,
+            getDoc,
+            updateDoc
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+        const profileName = document.getElementById("profileName");
+        const profileEmail = document.getElementById("profileEmail");
+        const detailName = document.getElementById("detailName");
+        const detailEmail = document.getElementById("detailEmail");
+        const createdAt = document.getElementById("createdAt");
+        const nameInput = document.getElementById("nameInput");
+        const profileForm = document.getElementById("profileForm");
+        const saveBtn = document.getElementById("saveBtn");
+        const message = document.getElementById("message");
+        const logoutBtn = document.getElementById("logoutBtn");
+
+        let currentUser = null;
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.replace("login.html");
+                return;
+            }
+
+            currentUser = user;
+
+            profileName.textContent = user.displayName || "Student";
+            profileEmail.textContent = user.email || "";
+            detailName.textContent = user.displayName || "Student";
+            detailEmail.textContent = user.email || "";
+            nameInput.value = user.displayName || "";
+
+            try {
+                const userRef = doc(db, "users", user.uid);
+                const userSnapshot = await getDoc(userRef);
+
+                if (userSnapshot.exists()) {
+                    const userData = userSnapshot.data();
+
+                    const savedName = userData.name || user.displayName || "Student";
+
+                    profileName.textContent = savedName;
+                    detailName.textContent = savedName;
+                    nameInput.value = savedName;
+
+                    if (userData.createdAt) {
+                        createdAt.textContent =
+                            userData.createdAt.toDate().toLocaleDateString();
+                    } else {
+                        createdAt.textContent = "Not available";
+                    }
+                } else {
+                    createdAt.textContent = "Not available";
+                }
+            } catch (error) {
+                console.error("Profile loading error:", error);
+                createdAt.textContent = "Could not load date";
+                message.textContent = "Some profile details could not be loaded.";
+                message.className = "error";
+            }
+        });
+
+        profileForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            if (!currentUser) return;
+
+            const newName = nameInput.value.trim();
+
+            if (newName.length < 2) {
+                message.textContent = "Name must contain at least 2 characters.";
+                message.className = "error";
+                return;
+            }
+
+            saveBtn.disabled = true;
+            saveBtn.textContent = "Saving...";
+            message.textContent = "";
+
+            try {
+                await updateProfile(currentUser, {
+                    displayName: newName
+                });
+
+                await updateDoc(doc(db, "users", currentUser.uid), {
+                    name: newName
+                });
+
+                profileName.textContent = newName;
+                detailName.textContent = newName;
+
+                message.textContent = "Your profile has been updated successfully!";
+                message.className = "success";
+
+            } catch (error) {
+                console.error("Profile update error:", error);
+                message.textContent = "Could not update your profile. Please try again.";
+                message.className = "error";
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = "Save Changes";
+            }
+        });
+
+        logoutBtn.addEventListener("click", async () => {
+            logoutBtn.disabled = true;
+            logoutBtn.textContent = "Logging out...";
+
+            try {
+                await signOut(auth);
+                window.location.replace("login.html");
+            } catch (error) {
+                console.error("Logout error:", error);
+                alert("Logout failed. Please try again.");
+                logoutBtn.disabled = false;
+                logoutBtn.innerHTML =
+                    '<span class="material-symbols-outlined">logout</span> Logout';
+            }
+        });
+    </script>
+</body>
+</html>
